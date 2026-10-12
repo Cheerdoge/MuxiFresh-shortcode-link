@@ -105,7 +105,7 @@ func HttpRedirectHandler(w http.ResponseWriter, r *http.Request) {
 		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
 		return
 	}
-	code := r.URL.Query().Get("code")
+	code := r.PathValue("code")
 	c, ok := FindUrlByCode(code)
 	if !ok {
 		Fail(w, http.StatusNotFound, 404, "code not found")
