@@ -60,7 +60,11 @@ func AddNewCodeHandler(w http.ResponseWriter, r *http.Request) {
 		Fail(w, http.StatusBadRequest, 400, "bad request")
 		return
 	}
-	AddCode(req.Code, req.Url)
+	msg := AddCode(req.Code, req.Url)
+	if msg != "短码添加成功" {
+		Fail(w, http.StatusBadRequest, 400, msg)
+		return
+	}
 	OK(w, nil)
 }
 

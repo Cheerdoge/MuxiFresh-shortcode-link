@@ -8,16 +8,17 @@ type Code struct {
 
 var codeMap = make(map[string]Code)
 
-func AddCode(code string, url string) {
+func AddCode(code string, url string) string {
 	newCode := Code{
 		Code: code,
 		Url:  url,
 	}
 	_, ok := codeMap[code]
 	if ok {
-		return
+		return "短码已存在"
 	}
 	codeMap[code] = newCode
+	return "短码添加成功"
 }
 
 func GetCode(code string) (Code, bool) {
