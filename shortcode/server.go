@@ -52,12 +52,12 @@ func DecodeRequest(r *http.Request) (*NewCodeRequest, error) {
 // 添加新短码 /api
 func AddNewCodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
+		Fail(w, http.StatusMethodNotAllowed, 405, "请求方法有误")
 		return
 	}
 	req, err := DecodeRequest(r)
 	if err != nil {
-		Fail(w, http.StatusBadRequest, 400, "bad request")
+		Fail(w, http.StatusBadRequest, 400, "请求体解析失败")
 		return
 	}
 	msg := AddCode(req.Code, req.Url)
@@ -71,7 +71,7 @@ func AddNewCodeHandler(w http.ResponseWriter, r *http.Request) {
 // 获取所有短码信息 /apilist
 func GetAllCodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
+		Fail(w, http.StatusMethodNotAllowed, 405, "请求方法有误")
 		return
 	}
 	data := GetAllCodes()
@@ -81,7 +81,7 @@ func GetAllCodeHandler(w http.ResponseWriter, r *http.Request) {
 // 删除短码 /api-delete?code={code}
 func DeleteCodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodDelete {
-		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
+		Fail(w, http.StatusMethodNotAllowed, 405, "请求方法有误")
 		return
 	}
 	DeleteCode(r.URL.Query().Get("code"))
@@ -91,7 +91,7 @@ func DeleteCodeHandler(w http.ResponseWriter, r *http.Request) {
 // 更新短码 /api-update
 func UpdateCodeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPut {
-		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
+		Fail(w, http.StatusMethodNotAllowed, 405, "请求方法有误")
 		return
 	}
 	req, err := DecodeRequest(r)
@@ -106,7 +106,7 @@ func UpdateCodeHandler(w http.ResponseWriter, r *http.Request) {
 // 短码跳转 /{code}
 func HttpRedirectHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
-		Fail(w, http.StatusMethodNotAllowed, 405, "method not allowed")
+		Fail(w, http.StatusMethodNotAllowed, 405, "请求方法有误")
 		return
 	}
 	code := r.PathValue("code")
